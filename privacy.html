@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — سياسة الخصوصية — حِرَفي</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Tajawal:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1B6B5C;
+    --teal-dark: #134d42;
+    --amber: #D4891A;
+    --cream: #F7F3EE;
+    --text: #1A1A1A;
+    --text-light: #666;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Tajawal', sans-serif; background: var(--cream); color: var(--text); }
+
+  nav {
+    padding: 20px 60px;
+    background: white;
+    border-bottom: 1px solid rgba(27,107,92,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--teal-dark);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--amber); }
+
+  .nav-back {
+    color: var(--teal);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .lang-toggle {
+    display: flex;
+    background: white;
+    border-radius: 100px;
+    padding: 4px;
+    gap: 4px;
+    border: 1px solid rgba(27,107,92,0.15);
+    margin: 40px auto 0;
+    width: fit-content;
+  }
+
+  .lang-btn {
+    padding: 10px 28px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.2s;
+    background: transparent;
+    color: var(--text-light);
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  .lang-btn.active {
+    background: var(--teal);
+    color: white;
+    box-shadow: 0 4px 12px rgba(27,107,92,0.3);
+  }
+
+  .content {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 48px 60px 80px;
+  }
+
+  .ar-content { direction: rtl; display: block; }
+  .en-content { direction: ltr; display: none; font-family: 'DM Sans', sans-serif; }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+
+  .date {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(27,107,92,0.1);
+  }
+
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin: 36px 0 12px;
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin-bottom: 16px;
+  }
+
+  ul { margin: 12px 0 16px; padding-right: 24px; }
+  .en-content ul { padding-right: 0; padding-left: 24px; }
+
+  ul li {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.9;
+    margin-bottom: 8px;
+  }
+
+  .contact-box {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin-top: 40px;
+    border: 1px solid rgba(27,107,92,0.1);
+  }
+
+  .contact-box a { color: var(--teal); font-weight: 700; }
+
+  footer {
+    background: var(--teal-dark);
+    padding: 32px 60px;
+    text-align: center;
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  @media (max-width: 768px) {
+    nav, .content, footer { padding: 20px 24px; }
+    h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">Hir<span>afi</span></a>
+  <a href="index.html" class="nav-back">← Back · العودة</a>
+</nav>
+
+<div class="lang-toggle">
+  <button class="lang-btn active" onclick="showAr()">العربية</button>
+  <button class="lang-btn" onclick="showEn()">English</button>
+</div>
+
+<div class="content">
+
+  <!-- ARABIC -->
+  <div class="ar-content" id="ar-content">
+    <h1>سياسة الخصوصية</h1>
+    <p class="date">آخر تحديث: يناير ٢٠٢٥</p>
+    <p>مرحباً بكم في تطبيق <strong>حِرَفي</strong>. نحن نحترم خصوصيتكم ونلتزم بحماية بياناتكم الشخصية. تشرح هذه السياسة كيفية جمع معلوماتكم واستخدامها وحمايتها.</p>
+    <h2>١. المعلومات التي نجمعها</h2>
+    <p>عند استخدام تطبيق حِرَفي، قد نجمع المعلومات التالية:</p>
+    <ul>
+      <li>الاسم ورقم الهاتف وعنوان البريد الإلكتروني عند التسجيل</li>
+      <li>معلومات الملف الشخصي للحرفيين (المهنة، المدينة، الخبرة، السعر)</li>
+      <li>الرسائل المتبادلة داخل التطبيق</li>
+      <li>التقييمات والمراجعات</li>
+      <li>بيانات الاستخدام وسجل البحث داخل التطبيق</li>
+    </ul>
+    <h2>٢. كيف نستخدم معلوماتكم</h2>
+    <ul>
+      <li>تشغيل التطبيق وتقديم خدماتنا</li>
+      <li>ربط المستخدمين بالحرفيين المناسبين</li>
+      <li>التواصل معكم بشأن طلباتكم واستفساراتكم</li>
+      <li>تحسين التطبيق وتطوير ميزات جديدة</li>
+      <li>ضمان سلامة المنصة ومنع الاحتيال</li>
+    </ul>
+    <h2>٣. مشاركة المعلومات</h2>
+    <p>نحن لا نبيع معلوماتكم الشخصية لأي طرف ثالث. قد نشارك معلوماتكم في الحالات التالية فقط:</p>
+    <ul>
+      <li>مع الحرفيين الذين تختارون التواصل معهم (الاسم ورقم الهاتف)</li>
+      <li>عند الضرورة القانونية أو بأمر قضائي</li>
+      <li>لحماية حقوق وسلامة مستخدمي التطبيق</li>
+    </ul>
+    <h2>٤. حماية البيانات</h2>
+    <p>نتخذ إجراءات أمنية مناسبة لحماية بياناتكم من الوصول غير المصرح به. يتم تخزين البيانات على خوادم آمنة.</p>
+    <h2>٥. رقم الهوية الوطنية</h2>
+    <p>نقوم بجمع رقم الهوية الوطنية للحرفيين لأغراض التحقق والتوثيق فقط. هذه المعلومات سرية تماماً ولن تُعرض للمستخدمين العاديين أو تُشارك مع أي طرف ثالث.</p>
+    <h2>٦. حقوقكم</h2>
+    <ul>
+      <li>الاطلاع على بياناتكم الشخصية المحفوظة لدينا</li>
+      <li>تصحيح أي معلومات غير دقيقة</li>
+      <li>طلب حذف حسابكم وبياناتكم</li>
+      <li>الاعتراض على معالجة بياناتكم</li>
+    </ul>
+    <h2>٧. بيانات الأطفال</h2>
+    <p>تطبيق حِرَفي غير مخصص للأشخاص دون سن ١٨ عاماً. لا نجمع عن علم أي معلومات شخصية من الأطفال.</p>
+    <h2>٨. التغييرات على هذه السياسة</h2>
+    <p>قد نقوم بتحديث سياسة الخصوصية هذه من وقت لآخر. سنخطركم بأي تغييرات جوهرية عبر التطبيق أو البريد الإلكتروني.</p>
+    <div class="contact-box">
+      <h2 style="margin-top:0;">٩. تواصل معنا</h2>
+      <p style="margin-bottom:0;">إذا كان لديكم أي أسئلة، يمكنكم التواصل معنا عبر:<br><br>
+      📧 <a href="mailto:hirafi.support@gmail.com">hirafi.support@gmail.com</a><br>
+      📍 فلسطين — الضفة الغربية</p>
+    </div>
+  </div>
+
+  <!-- ENGLISH -->
+  <div class="en-content" id="en-content">
+    <h1>Privacy Policy</h1>
+    <p class="date">Last updated: January 2025</p>
+    <p>Welcome to <strong>Hirafi</strong>. We respect your privacy and are committed to protecting your personal data. This policy explains how we collect, use, and protect your information.</p>
+    <h2>1. Information We Collect</h2>
+    <p>When using the Hirafi app, we may collect the following information:</p>
+    <ul>
+      <li>Name, phone number, and email address upon registration</li>
+      <li>Craftsman profile information (trade, city, experience, pricing)</li>
+      <li>Messages exchanged within the app</li>
+      <li>Ratings and reviews</li>
+      <li>Usage data and in-app search history</li>
+    </ul>
+    <h2>2. How We Use Your Information</h2>
+    <ul>
+      <li>Operating the app and providing our services</li>
+      <li>Connecting users with suitable craftsmen</li>
+      <li>Communicating with you about your requests and inquiries</li>
+      <li>Improving the app and developing new features</li>
+      <li>Ensuring platform safety and preventing fraud</li>
+    </ul>
+    <h2>3. Information Sharing</h2>
+    <p>We do not sell your personal information to any third party. We may share your information only in the following cases:</p>
+    <ul>
+      <li>With craftsmen you choose to contact (name and phone number)</li>
+      <li>When legally required or by court order</li>
+      <li>To protect the rights and safety of app users</li>
+    </ul>
+    <h2>4. Data Protection</h2>
+    <p>We take appropriate security measures to protect your data from unauthorized access, alteration, or disclosure. Data is stored on secure servers.</p>
+    <h2>5. National ID Number</h2>
+    <p>We collect the national ID number of craftsmen for verification and authentication purposes only. This information is strictly confidential and will not be displayed to regular users or shared with any third party.</p>
+    <h2>6. Your Rights</h2>
+    <ul>
+      <li>Access your personal data stored with us</li>
+      <li>Correct any inaccurate information</li>
+      <li>Request deletion of your account and data</li>
+      <li>Object to the processing of your data</li>
+    </ul>
+    <h2>7. Children's Data</h2>
+    <p>The Hirafi app is not intended for persons under the age of 18. We do not knowingly collect any personal information from children.</p>
+    <h2>8. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. We will notify you of any material changes through the app or by email.</p>
+    <div class="contact-box">
+      <h2 style="margin-top:0;">9. Contact Us</h2>
+      <p style="margin-bottom:0;">If you have any questions about this Privacy Policy, you can contact us at:<br><br>
+      📧 <a href="mailto:hirafi.support@gmail.com">hirafi.support@gmail.com</a><br>
+      📍 Palestine — West Bank</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>© 2025 Hirafi · حِرَفي · Palestine 🇵🇸</footer>
+
+<script>
+  function showAr() {
+    document.getElementById('ar-content').style.display = 'block';
+    document.getElementById('en-content').style.display = 'none';
+    document.querySelectorAll('.lang-btn')[0].classList.add('active');
+    document.querySelectorAll('.lang-btn')[1].classList.remove('active');
+    document.documentElement.setAttribute('dir', 'rtl');
+    document.documentElement.setAttribute('lang', 'ar');
+  }
+  function showEn() {
+    document.getElementById('ar-content').style.display = 'none';
+    document.getElementById('en-content').style.display = 'block';
+    document.querySelectorAll('.lang-btn')[0].classList.remove('active');
+    document.querySelectorAll('.lang-btn')[1].classList.add('active');
+    document.documentElement.setAttribute('dir', 'ltr');
+    document.documentElement.setAttribute('lang', 'en');
+  }
+</script>
+
+</body>
+</html>

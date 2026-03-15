@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="حِرَفي — ابحث عن حرفيين موثوقين في فلسطين. سبّاكون، كهربائيون، نجّارون والمزيد.">
+<title>حِرَفي — Hirafi | ابحث عن حرفيين موثوقين في فلسطين</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1B6B5C;
+    --teal-light: #2a8a77;
+    --teal-dark: #134d42;
+    --amber: #D4891A;
+    --amber-light: #e8a030;
+    --cream: #F7F3EE;
+    --cream-dark: #ede6dc;
+    --text: #1A1A1A;
+    --text-light: #666;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ========= NAVBAR ========= */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(247,243,238,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(27,107,92,0.1);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    direction: rtl;
+  }
+
+  .nav-logo-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .nav-logo-icon img { width: 100%; height: 100%; object-fit: cover; }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--teal-dark);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo-text span { color: var(--amber); }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+    direction: rtl;
+  }
+
+  .nav-links a {
+    font-size: 15px;
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--teal); }
+
+  .nav-cta {
+    background: var(--teal);
+    color: white !important;
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-weight: 700 !important;
+    transition: background 0.2s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--teal-dark) !important;
+    transform: translateY(-2px);
+  }
+
+  /* ========= HERO ========= */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, var(--teal-dark) 0%, var(--teal) 60%, var(--teal-light) 100%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 60px 80px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,137,26,0.15) 0%, transparent 65%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 65%);
+  }
+
+  /* Dots pattern */
+  .hero-dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 680px;
+    animation: fadeUp 1s ease forwards;
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,137,26,0.15);
+    border: 1px solid rgba(212,137,26,0.35);
+    color: var(--amber-light);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 20px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 1s ease 0.1s forwards;
+    opacity: 0;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 7vw, 96px);
+    font-weight: 900;
+    color: white;
+    letter-spacing: -3px;
+    line-height: 1;
+    margin-bottom: 8px;
+    animation: fadeUp 1s ease 0.2s forwards;
+    opacity: 0;
+  }
+
+  .hero-title span { color: var(--amber); }
+
+  .hero-title-ar {
+    font-family: 'Tajawal', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 32px;
+    direction: rtl;
+    animation: fadeUp 1s ease 0.3s forwards;
+    opacity: 0;
+  }
+
+  .hero-desc {
+    font-size: 20px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 48px;
+    direction: rtl;
+    animation: fadeUp 1s ease 0.4s forwards;
+    opacity: 0;
+  }
+
+  .hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 1s ease 0.5s forwards;
+    opacity: 0;
+    direction: rtl;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amber);
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    padding: 16px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(212,137,26,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 40px rgba(212,137,26,0.5);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 16px 32px;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    backdrop-filter: blur(10px);
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-3px);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 60px;
+    left: 0; right: 0;
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    z-index: 2;
+    animation: fadeUp 1s ease 0.7s forwards;
+    opacity: 0;
+  }
+
+  .hero-stat {
+    text-align: center;
+  }
+
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: white;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  .hero-stat-divider {
+    width: 1px;
+    background: rgba(255,255,255,0.15);
+    height: 60px;
+    margin: auto 0;
+  }
+
+  /* ========= HOW IT WORKS ========= */
+  .section {
+    padding: 100px 60px;
+  }
+
+  .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--amber);
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    color: var(--teal-dark);
+    text-align: center;
+    margin-bottom: 60px;
+    line-height: 1.1;
+  }
+
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .how-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    text-align: center;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    position: relative;
+    transition: transform 0.3s ease;
+  }
+
+  .how-card:hover { transform: translateY(-8px); }
+
+  .how-number {
+    position: absolute;
+    top: -16px;
+    right: 32px;
+    width: 36px; height: 36px;
+    background: var(--amber);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 900;
+    color: white;
+    box-shadow: 0 4px 12px rgba(212,137,26,0.4);
+  }
+
+  .how-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .how-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin-bottom: 12px;
+  }
+
+  .how-desc {
+    font-size: 15px;
+    color: var(--text-light);
+    line-height: 1.7;
+  }
+
+  /* ========= FEATURES ========= */
+  .features-section {
+    background: var(--teal-dark);
+    padding: 100px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .features-section::before {
+    content: '';
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,137,26,0.1) 0%, transparent 65%);
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 32px;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .feature-card:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-4px);
+  }
+
+  .feature-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .feature-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  /* ========= CATEGORIES ========= */
+  .categories-section {
+    padding: 100px 60px;
+    background: white;
+  }
+
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .category-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 28px 16px;
+    text-align: center;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+
+  .category-card:hover {
+    transform: translateY(-6px);
+    background: white;
+    box-shadow: 0 12px 32px rgba(27,107,92,0.12);
+    border-color: rgba(27,107,92,0.1);
+  }
+
+  .category-icon { font-size: 36px; display: block; margin-bottom: 10px; }
+
+  .category-name-ar {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    display: block;
+  }
+
+  .category-name-en {
+    font-size: 11px;
+    color: var(--text-light);
+    margin-top: 2px;
+    display: block;
+  }
+
+  /* ========= CITIES ========= */
+  .cities-section {
+    padding: 100px 60px;
+    background: var(--cream);
+  }
+
+  .cities-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .cities-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .city-pill {
+    background: white;
+    border: 1px solid rgba(27,107,92,0.15);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--teal-dark);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s, background 0.2s;
+  }
+
+  .city-pill:hover {
+    transform: translateY(-3px);
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+  }
+
+  /* ========= FOR CRAFTSMEN ========= */
+  .craftsmen-section {
+    padding: 100px 60px;
+    background: linear-gradient(160deg, #0d0d0d 0%, #1a1a1a 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .craftsmen-section::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(212,137,26,0.12) 0%, transparent 65%);
+  }
+
+  .craftsmen-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative; z-index: 2;
+  }
+
+  .craftsmen-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .craftsmen-title span { color: var(--amber); }
+
+  .craftsmen-desc {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  .craftsmen-benefits {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+    text-align: right;
+  }
+
+  .craftsmen-benefit {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    direction: rtl;
+  }
+
+  .craftsmen-benefit-icon { font-size: 24px; flex-shrink: 0; }
+
+  .craftsmen-benefit-text {
+    font-size: 15px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 500;
+  }
+
+  /* ========= DOWNLOAD CTA ========= */
+  .download-section {
+    padding: 100px 60px;
+    background: var(--amber);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .download-section::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 65%);
+  }
+
+  .download-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 16px;
+    position: relative; z-index: 2;
+  }
+
+  .download-desc {
+    font-size: 18px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+    position: relative; z-index: 2;
+  }
+
+  .download-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative; z-index: 2;
+  }
+
+  .store-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    color: var(--teal-dark);
+    padding: 16px 32px;
+    border-radius: 16px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .store-btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.2);
+  }
+
+  .store-btn-icon { font-size: 28px; }
+
+  .store-btn-text { text-align: right; }
+
+  .store-btn-sub {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-light);
+    display: block;
+  }
+
+  .store-btn-name {
+    font-size: 18px;
+    display: block;
+  }
+
+  /* ========= FOOTER ========= */
+  footer {
+    background: var(--teal-dark);
+    padding: 60px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .footer-logo span { color: var(--amber); }
+
+  .footer-logo-ar {
+    font-size: 20px;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 24px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: white; }
+
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(255,255,255,0.25);
+  }
+
+  /* ========= PRIVACY POLICY ========= */
+  .privacy-section {
+    padding: 120px 60px 80px;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .privacy-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: var(--teal-dark);
+    margin-bottom: 8px;
+  }
+
+  .privacy-date {
+    font-size: 14px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+  }
+
+  .privacy-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--teal-dark);
+    margin: 32px 0 12px;
+  }
+
+  .privacy-section p {
+    font-size: 16px;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  /* ========= RESPONSIVE ========= */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 24px 80px; }
+    .section, .features-section, .categories-section, .cities-section, .craftsmen-section, .download-section { padding: 60px 24px; }
+    .how-grid { grid-template-columns: 1fr; }
+    .craftsmen-benefits { grid-template-columns: 1fr; }
+    .hero-stats { gap: 24px; }
+    footer { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">
+      <img src="Logo.png" alt="Hirafi" onerror="this.parentElement.innerHTML='<div style=\'width:100%;height:100%;background:#1B6B5C;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;\'>🔧</div>'">
+    </div>
+    <div class="nav-logo-text">Hir<span>afi</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#how">كيف يعمل</a></li>
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#categories">الخدمات</a></li>
+    <li><a href="#craftsmen">للحرفيين</a></li>
+    <li><a href="#download" class="nav-cta">حمّل التطبيق</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🇵🇸 متوفر في فلسطين الآن</div>
+    <div class="hero-title">Hir<span>afi</span></div>
+    <div class="hero-title-ar">حِرَفي — ابحث عن حرفيّك</div>
+    <p class="hero-desc">ابحث عن حرفيين موثوقين في مدينتك — سبّاكون، كهربائيون، نجّارون وأكثر من ١٢ خدمة. كل شيء في تطبيق واحد.</p>
+    <div class="hero-buttons">
+      <a href="#download" class="btn-primary">📲 حمّل التطبيق مجاناً</a>
+      <a href="#how" class="btn-secondary">كيف يعمل؟ ←</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">12+</div>
+      <div class="hero-stat-label">فئة خدمة</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">17+</div>
+      <div class="hero-stat-label">مدينة فلسطينية</div>
+    </div>
+    <div class="hero-stat-divider"></div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">🆓</div>
+      <div class="hero-stat-label">مجاني تماماً</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="section-inner">
+    <div class="section-eyebrow">كيف يعمل التطبيق</div>
+    <div class="section-title">٣ خطوات بسيطة</div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="how-number">١</div>
+        <span class="how-icon">🔍</span>
+        <div class="how-title">ابحث عن الخدمة</div>
+        <p class="how-desc">اختر نوع الخدمة التي تحتاجها من أكثر من ١٢ فئة متاحة في التطبيق.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-number">٢</div>
+        <span class="how-icon">📍</span>
+        <div class="how-title">اختر مدينتك</div>
+        <p class="how-desc">حدّد مدينتك من ١٧ مدينة في الضفة الغربية والقدس وشاهد الحرفيين القريبين منك.</p>
+      </div>
+      <div class="how-card">
+        <div class="how-number">٣</div>
+        <span class="how-icon">📞</span>
+        <div class="how-title">تواصل مباشرة</div>
+        <p class="how-desc">تواصل مع الحرفي مباشرة عبر الهاتف أو واتساب. بدون وسيط وبدون تعقيد.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <div class="section-eyebrow" style="color:var(--amber-light);">لماذا حِرَفي؟</div>
+  <div class="section-title" style="color:white;margin-bottom:48px;">مميزات التطبيق</div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <span class="feature-icon">⭐</span>
+      <div class="feature-title">تقييمات حقيقية</div>
+      <p class="feature-desc">قيّم الحرفي بعد العمل واطلع على تقييمات المستخدمين الآخرين قبل الاختيار.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✅</span>
+      <div class="feature-title">حرفيون موثّقون</div>
+      <p class="feature-desc">كل حرفي يمر بعملية مراجعة وموافقة من فريق حِرَفي قبل ظهوره في التطبيق.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">💬</span>
+      <div class="feature-title">محادثة مباشرة</div>
+      <p class="feature-desc">تواصل مع الحرفي عبر المحادثة الداخلية أو واتساب أو اتصال مباشر.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🌐</span>
+      <div class="feature-title">عربي وإنجليزي</div>
+      <p class="feature-desc">التطبيق متوفر بالكامل باللغتين العربية والإنجليزية مع دعم كامل للكتابة من اليمين لليسار.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🆓</span>
+      <div class="feature-title">مجاني تماماً</div>
+      <p class="feature-desc">التطبيق مجاني للتحميل والاستخدام. لا رسوم خفية ولا اشتراكات مطلوبة.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📱</span>
+      <div class="feature-title">iOS و Android</div>
+      <p class="feature-desc">متوفر على Google Play وApp Store لجميع أجهزة الهاتف الذكي.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="categories-section" id="categories">
+  <div class="section-eyebrow">الخدمات المتاحة</div>
+  <div class="section-title">١٢ فئة خدمة</div>
+  <div class="categories-grid">
+    <div class="category-card"><span class="category-icon">🔧</span><span class="category-name-ar">سبّاك</span><span class="category-name-en">Plumber</span></div>
+    <div class="category-card"><span class="category-icon">⚡</span><span class="category-name-ar">كهربائي</span><span class="category-name-en">Electrician</span></div>
+    <div class="category-card"><span class="category-icon">🪚</span><span class="category-name-ar">نجّار</span><span class="category-name-en">Carpenter</span></div>
+    <div class="category-card"><span class="category-icon">🎨</span><span class="category-name-ar">دهّان</span><span class="category-name-en">Painter</span></div>
+    <div class="category-card"><span class="category-icon">❄️</span><span class="category-name-ar">تكييف</span><span class="category-name-en">HVAC / A/C</span></div>
+    <div class="category-card"><span class="category-icon">🪟</span><span class="category-name-ar">بلاّط</span><span class="category-name-en">Tiler</span></div>
+    <div class="category-card"><span class="category-icon">🧱</span><span class="category-name-ar">بنّاء</span><span class="category-name-en">Mason</span></div>
+    <div class="category-card"><span class="category-icon">🔩</span><span class="category-name-ar">حدّاد لحام</span><span class="category-name-en">Welder</span></div>
+    <div class="category-card"><span class="category-icon">🏗️</span><span class="category-name-ar">مقاول</span><span class="category-name-en">Contractor</span></div>
+    <div class="category-card"><span class="category-icon">🪣</span><span class="category-name-ar">جبصين</span><span class="category-name-en">Plasterwork</span></div>
+    <div class="category-card"><span class="category-icon">🏠</span><span class="category-name-ar">أسقف</span><span class="category-name-en">Roofing</span></div>
+    <div class="category-card"><span class="category-icon">⚙️</span><span class="category-name-ar">حديد</span><span class="category-name-en">Ironwork</span></div>
+  </div>
+</section>
+
+<!-- CITIES -->
+<section class="cities-section">
+  <div class="cities-wrap">
+    <div class="section-eyebrow">التغطية الجغرافية</div>
+    <div class="section-title">الضفة الغربية والقدس 🇵🇸</div>
+    <div class="cities-grid">
+      <div class="city-pill">رام الله</div>
+      <div class="city-pill">البيرة</div>
+      <div class="city-pill">نابلس</div>
+      <div class="city-pill">الخليل</div>
+      <div class="city-pill">بيت لحم</div>
+      <div class="city-pill">أريحا</div>
+      <div class="city-pill">جنين</div>
+      <div class="city-pill">طولكرم</div>
+      <div class="city-pill">قلقيلية</div>
+      <div class="city-pill">سلفيت</div>
+      <div class="city-pill">طوباس</div>
+      <div class="city-pill">دورا</div>
+      <div class="city-pill">يطا</div>
+      <div class="city-pill">القدس</div>
+      <div class="city-pill">أبو ديس</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR CRAFTSMEN -->
+<section class="craftsmen-section" id="craftsmen">
+  <div class="craftsmen-inner">
+    <div class="section-eyebrow" style="color:var(--amber-light);">هل أنت حرفي؟</div>
+    <div class="craftsmen-title">وسّع أعمالك<br>مع <span>حِرَفي</span></div>
+    <p class="craftsmen-desc">سجّل مهنتك على حِرَفي ووصل إلى عملاء جدد في مدينتك مجاناً. أنشئ ملفك الشخصي واجعل الناس يجدونك بسهولة.</p>
+    <div class="craftsmen-benefits">
+      <div class="craftsmen-benefit">
+        <span class="craftsmen-benefit-icon">📱</span>
+        <span class="craftsmen-benefit-text">ملفك الشخصي على التطبيق</span>
+      </div>
+      <div class="craftsmen-benefit">
+        <span class="craftsmen-benefit-icon">👥</span>
+        <span class="craftsmen-benefit-text">تواصل مع عملاء في مدينتك</span>
+      </div>
+      <div class="craftsmen-benefit">
+        <span class="craftsmen-benefit-icon">⭐</span>
+        <span class="craftsmen-benefit-text">ابنِ سمعتك بالتقييمات</span>
+      </div>
+      <div class="craftsmen-benefit">
+        <span class="craftsmen-benefit-icon">🆓</span>
+        <span class="craftsmen-benefit-text">مجاني تماماً</span>
+      </div>
+    </div>
+    <a href="#download" class="btn-primary" style="margin:0 auto;">سجّل مجاناً الآن ←</a>
+  </div>
+</section>
+
+<!-- DOWNLOAD CTA -->
+<section class="download-section" id="download">
+  <div class="download-title">حمّل حِرَفي الآن 📲</div>
+  <p class="download-desc">متوفر مجاناً على Google Play و App Store</p>
+  <div class="download-buttons">
+    <a href="#" class="store-btn">
+      <span class="store-btn-icon">🤖</span>
+      <div class="store-btn-text">
+        <span class="store-btn-sub">تحميل من</span>
+        <span class="store-btn-name">Google Play</span>
+      </div>
+    </a>
+    <a href="#" class="store-btn">
+      <span class="store-btn-icon">🍎</span>
+      <div class="store-btn-text">
+        <span class="store-btn-sub">تحميل من</span>
+        <span class="store-btn-name">App Store</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Hir<span>afi</span></div>
+  <div class="footer-logo-ar">حِرَفي — ابحث عن حرفيّك</div>
+  <div class="footer-links">
+    <a href="#how">كيف يعمل</a>
+    <a href="#features">المميزات</a>
+    <a href="#categories">الخدمات</a>
+    <a href="#craftsmen">للحرفيين</a>
+    <a href="privacy.html">سياسة الخصوصية</a>
+    <a href="mailto:support@hirafi.app">تواصل معنا</a>
+  </div>
+  <div class="footer-copy">© 2025 Hirafi · حِرَفي · فلسطين 🇵🇸</div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.1)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  // Animate sections on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.how-card, .feature-card, .category-card, .craftsmen-benefit').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
